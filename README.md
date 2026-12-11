@@ -79,3 +79,5 @@ $ ./test.bash
 ## ライセンス
 
 BSD 3-Clause License です。詳しくは [LICENSE](LICENSE) を見てください。
+
+Copyright (c) 2026, 奈良隆平 (Ryuhei Nara)

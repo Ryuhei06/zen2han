@@ -5,10 +5,14 @@
 import sys
 import re
 import argparse
+import unicodedata
+
 
 HYPHENS = "\u2010\u2011\u2012\u2015\u2212\uff0d\u30fc\uff70"
 DIGITS = "0-9\uff10-\uff19"
 HYPHEN_RE = re.compile("(?<=[%s])[%s](?=[%s])" % (DIGITS, HYPHENS, DIGITS))
+KANA_RE = re.compile("[\uff61-\uff9f]+")
+
 
 def make_table(use_digits, use_alphas, use_symbols):
     table = {}
@@ -26,6 +30,10 @@ def make_table(use_digits, use_alphas, use_symbols):
         table[0x3000] = " "
     return table
 
+def to_zenkaku_kana(match):
+    return unicodedata.normalize("NFKC", match.group())
+
+
 
 def main():
     parser = argparse.ArgumentParser(description="全角の数字・英字・記号を半角にする")
@@ -34,9 +42,11 @@ def main():
     parser.add_argument("-s", action="store_true", help="記号とスペースだけ変換する")
     parser.add_argument("-H", action="store_true",
                         help="数字の間のハイフン類を - にそろえる")
+    parser.add_argument("-k", action="store_true",
+                        help="半角カナを全角カナにする")
     args = parser.parse_args()
 
-    if not (args.d or args.a or args.s or args.H):
+    if not (args.d or args.a or args.s or args.H or args.k):
         args.d = args.a = args.s = args.H = True
 
     table = make_table(args.d, args.a, args.s)
@@ -48,6 +58,8 @@ def main():
         for line in sys.stdin:
             if args.H:
                 line = HYPHEN_RE.sub("-", line)
+            if args.k:
+                line = KANA_RE.sub(to_zenkaku_kana, line)
             print(line.translate(table), end="")
     except UnicodeDecodeError:
         print("zen2han: 入力がUTF-8ではありません", file=sys.stderr)

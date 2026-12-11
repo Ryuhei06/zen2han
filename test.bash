@@ -51,4 +51,23 @@ out=$(echo １ | ./zen2han -x 2> /dev/null)
 printf '\xff\n' | ./zen2han > /dev/null 2>&1
 [ "$?" = 1 ] || ng "$LINENO"
 
+out=$(printf '１\xe3\x83\xbc２\xe3\x83\xbc３\n' | ./zen2han -H)
+[ "${out}" = "１-２-３" ] || ng "$LINENO"
+
+
+out=$(printf '０３\xe3\x83\xbc１２３４\xe3\x83\xbc５６７８\n' | ./zen2han)
+[ "${out}" = "03-1234-5678" ] || ng "$LINENO"
+
+out=$(printf '１\xe2\x80\x90２\xe2\x88\x92３\n' | ./zen2han)
+[ "${out}" = "1-2-3" ] || ng "$LINENO"
+
+out=$(printf 'コ\xe3\x83\xbcヒ\xe3\x83\xbc１\xe3\x83\xbc\n' | ./zen2han -H)
+[ "${out}" = "$(printf 'コ\xe3\x83\xbcヒ\xe3\x83\xbc１\xe3\x83\xbc')" ] || ng "$LINENO"
+
+out=$(printf 'あ\xef\xbc\x8dい\n' | ./zen2han -H)
+[ "${out}" = "$(printf 'あ\xef\xbc\x8dい')" ] || ng "$LINENO"
+
+out=$(printf '１\xe3\x83\xbc２\n' | ./zen2han -d)
+[ "${out}" = "$(printf '1\xe3\x83\xbc2')" ] || ng "$LINENO"
+
 exit $res

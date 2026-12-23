@@ -1,6 +1,5 @@
 # zen2han
 
-![test](https://github.com/Ryuhei06/zen2han/actions/workflows/test.yml/badge.svg)
 
 全角の数字・英字・記号・スペースを、半角に変換するコマンドです。標準入力から読み込み、変換した結果を標準出力に出します。全角と半角が混ざった文章やデータ（住所やCSVなど）を、半角にそろえたいときに使えます。ひらがな、カタカナ、漢字は変換しません。
 
